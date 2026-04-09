@@ -1,34 +1,41 @@
-##ATM Management System
+# ATM Management System
 
-Overview
+## Overview
+The ATM Management System is a Python desktop application using Tkinter for GUI and PyMySQL for MySQL database connectivity.  
+It allows users to perform banking operations such as deposits, withdrawals, transfers, balance enquiries, and mini statements.  
+An admin interface is included for managing customer accounts.
 
-The ATM Management System is a Python-based desktop application developed using Tkinter for the GUI and PyMySQL for database connectivity. It allows users to perform banking operations such as depositing cash, withdrawing cash, transferring funds, viewing mini statements, balance enquiries, changing PINs, and updating contact information. The system also includes an admin interface for managing users.
+---
 
-This project demonstrates basic banking operations, secure authentication, and transaction handling using a MySQL database.
+## Features
 
-Features
-Customer Features
-Deposit Cash: Allows a customer to deposit money into their account.
-Withdraw Cash: Customers can withdraw money, with checks for insufficient balance.
-Fast Cash: Quick withdrawal options for predefined amounts.
-Balance Enquiry: View the current balance of the account.
-Mini Statement: Display the last 5 transactions.
-Change PIN: Securely update the account PIN.
-Transfer Funds: Transfer money between accounts, with support for multiple banks.
-Update Contact: Modify account contact number after verification.
-Admin Features
-User Management: Admin can manage customer accounts.
-Secure Login: Only authorized admin users can access admin functionalities.
-Tech Stack
-Programming Language: Python 3
-GUI: Tkinter
-Database: MySQL
-Database Connector: PyMySQL
-Database Design
-customers Table
+### Customer Features
+- Deposit Cash
+- Withdraw Cash
+- Fast Cash (predefined withdrawals)
+- Balance Enquiry
+- Mini Statement (last 5 transactions)
+- Change PIN
+- Transfer Funds (within same or different banks)
+- Update Contact Number
 
-Stores customer details.
+### Admin Features
+- Manage customer accounts
+- Secure login for authorized access
 
+---
+
+## Tech Stack
+- **Language:** Python 3  
+- **GUI:** Tkinter  
+- **Database:** MySQL  
+- **Database Connector:** PyMySQL  
+
+---
+
+## Database Design
+
+### `customers` Table
 CREATE TABLE customers (
     id INT AUTO_INCREMENT PRIMARY KEY,
     card_no VARCHAR(16) NOT NULL UNIQUE,
@@ -39,10 +46,8 @@ CREATE TABLE customers (
     balance DECIMAL(10,2) NOT NULL,
     dob DATE NULL
 );
-transactions Table
 
-Stores all transactions linked to customer accounts.
-
+### `transactions` Table
 CREATE TABLE transactions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     card_no VARCHAR(20),
@@ -55,47 +60,31 @@ CREATE TABLE transactions (
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
-admin Table
 
-Stores admin credentials.
-
+### `admin` Table
 CREATE TABLE admin (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL
 );
-Setup Instructions
+
+### Setup Instructions
 Prerequisites
-Python 3.x installed on your system.
-MySQL server installed and running.
-Python packages: pymysql
+-Python 3.x installed
+-MySQL server installed and running
+-Python package: pymysql
 
-Install required Python packages:
-
+### Install required package:
 pip install pymysql
-Database Setup
-Open MySQL or any SQL client.
-Run the SQL script provided in the database.sql file:
+
+### Database Setup
+1. Open MySQL or any SQL client.
+2. Run the SQL script:
 CREATE DATABASE deepika3;
 USE deepika3;
--- Create customers, admin, transactions tables
-Optionally, insert sample data into customers and admin for testing.
-Running the Application
-Open your terminal or IDE.
-Run the Python script main.py (or your main Tkinter file):
+
+### Running the Application
+1. Open terminal or IDE
+2. Run the main Python script:
 python main.py
-The login page will appear. Use the admin credentials or customer card info to log in.
-File Structure
-ATM-Management-System/
-│
-├── main.py               # Main Tkinter GUI application
-├── database.sql          # SQL script to create database and tables
-├── admin_module.py       # Optional: Admin functionalities
-├── customer_module.py    # Optional: Customer functionalities
-├── README.md             # Project documentation
-└── requirements.txt      # Python dependencies
-Notes
-Ensure MySQL server is running before launching the application.
-The system uses card_no as the primary identifier for customer transactions.
-PINs are stored as plain text for simplicity; for real applications, always use hashed passwords.
-Transactions are recorded with timestamps and support both deposits, withdrawals, and transfers.
+3. Use admin credentials or customer card info to log in.
